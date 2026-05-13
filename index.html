@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 둘만의 공간 💍</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --pink: #e8a0b4;
+  --pink-light: #fdf0f4;
+  --pink-mid: #d4748f;
+  --pink-deep: #9e4a63;
+  --sage: #8fad9f;
+  --sage-light: #eef4f1;
+  --sage-deep: #4a7a65;
+  --cream: #fdf8f3;
+  --warm: #f5ede4;
+  --ink: #2c2420;
+  --ink-light: #6b5a54;
+  --ink-faint: #b5a8a3;
+  --border: rgba(180,150,140,0.18);
+  --border-strong: rgba(180,150,140,0.35);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: 'Pretendard', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 680px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 58px;
+}
+.logo {
+  font-family: 'Gowun Batang', serif;
+  font-size: 17px; color: var(--pink-deep);
+  display: flex; align-items: center; gap: 8px;
+}
+.logo svg { width: 18px; height: 18px; fill: var(--pink); }
+.dday-pill {
+  background: var(--pink-light); color: var(--pink-deep);
+  font-size: 12px; font-weight: 500;
+  padding: 5px 14px; border-radius: 20px;
+  border: 1px solid rgba(212,116,143,0.2);
+}
+
+/* ─── NAV ─── */
+.nav {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 680px; margin: 0 auto;
+  display: flex;
+}
+.nav-btn {
+  flex: 1; padding: 12px 8px;
+  font-size: 13px; font-weight: 400; color: var(--ink-faint);
+  border: none; background: none; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.nav-btn.active { color: var(--pink-deep); border-bottom-color: var(--pink-mid); font-weight: 500; }
+.nav-btn svg { width: 15px; height: 15px; }
+
+/* ─── MAIN ─── */
+main { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* ─── CARDS ─── */
+.card {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-family: 'Gowun Batang', serif;
+  font-size: 14px; color: var(--ink-light);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 7px;
+}
+.card-title svg { width: 15px; height: 15px; opacity: .6; }
+
+/* ─── METRICS ─── */
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.metric {
+  background: white; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 12px; text-align: center;
+}
+.metric-val { font-family: 'Gowun Batang', serif; font-size: 24px; color: var(--pink-deep); }
+.metric-lbl { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+
+/* ─── FORM ELEMENTS ─── */
+input[type=text], input[type=number], input[type=date], input[type=month], textarea, select {
+  width: 100%; height: 38px; padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--cream); color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px; outline: none;
+  transition: border-color .15s;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--pink-mid); }
+textarea { height: 72px; padding: 10px 12px; resize: none; }
+.row { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.row > * { flex: 1; min-width: 100px; }
+.row > .btn { flex: 0 0 auto; min-width: unset; }
+label { font-size: 12px; color: var(--ink-light); display: block; margin-bottom: 4px; }
+.field { margin-bottom: 10px; }
+
+/* ─── BUTTONS ─── */
+.btn {
+  height: 38px; padding: 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: white; color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px; cursor: pointer;
+  transition: all .15s; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.btn:hover { background: var(--warm); }
+.btn-pink {
+  background: var(--pink-light); color: var(--pink-deep);
+  border-color: rgba(212,116,143,0.3);
+}
+.btn-pink:hover { background: #f5d5e0; }
+.btn-full { width: 100%; justify-content: center; }
+.btn-sage {
+  background: var(--sage-light); color: var(--sage-deep);
+  border-color: rgba(143,173,159,0.3);
+}
+
+/* ─── LISTS ─── */
+.entry-list { max-height: 240px; overflow-y: auto; }
+.entry {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+.entry:last-child { border-bottom: none; }
+.entry-main { font-size: 13px; color: var(--ink); flex: 1; }
+.entry-sub { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+.del-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--ink-faint); padding: 2px; line-height: 1;
+  flex-shrink: 0;
+}
+.del-btn:hover { color: var(--pink-deep); }
+.del-btn svg { width: 14px; height: 14px; }
+
+/* ─── TAGS ─── */
+.tag {
+  font-size: 11px; font-weight: 500; padding: 2px 9px;
+  border-radius: 20px; white-space: nowrap;
+}
+.tag-pink { background: var(--pink-light); color: var(--pink-deep); }
+.tag-sage { background: var(--sage-light); color: var(--sage-deep); }
+.tag-amber { background: #fef3e2; color: #9a6a1e; }
+.tag-red { background: #fef0f0; color: #b83232; }
+.tag-gray { background: var(--warm); color: var(--ink-light); }
+
+/* ─── CALENDAR ─── */
+.cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cal-month { font-family: 'Gowun Batang', serif; font-size: 16px; color: var(--ink); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-hd { text-align: center; font-size: 11px; color: var(--ink-faint); padding: 6px 0; }
+.cal-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; border-radius: 50%; cursor: pointer;
+  color: var(--ink); position: relative; transition: background .1s;
+}
+.cal-day:hover { background: var(--warm); }
+.cal-day.today { background: var(--pink-light); color: var(--pink-deep); font-weight: 600; }
+.cal-day.selected { background: var(--pink-mid); color: white; }
+.cal-day.other-month { color: var(--ink-faint); }
+.cal-dot {
+  position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%; background: var(--pink-mid);
+}
+
+/* ─── MOOD ─── */
+.mood-grid { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.mood-chip {
+  padding: 5px 14px; border-radius: 20px;
+  font-size: 13px; border: 1px solid var(--border-strong);
+  background: white; color: var(--ink-light); cursor: pointer;
+  transition: all .15s;
+}
+.mood-chip.active { background: var(--pink-light); border-color: rgba(212,116,143,0.4); color: var(--pink-deep); }
+
+/* ─── PROGRESS ─── */
+.progress-bar {
+  height: 8px; background: var(--warm);
+  border-radius: 4px; overflow: hidden; margin: 6px 0;
+}
+.progress-fill {
+  height: 100%; border-radius: 4px;
+  background: var(--pink-mid); transition: width .5s ease;
+}
+.progress-fill.sage { background: var(--sage); }
+
+/* ─── DIVIDER ─── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+/* ─── COUPLE DIARY ─── */
+.couple-diaries { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.diary-panel { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
+.diary-panel h3 { font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+.bride-panel { border-top: 3px solid var(--pink-mid); }
+.groom-panel { border-top: 3px solid var(--sage); }
+
+/* ─── SAVINGS TABLE ─── */
+.savings-breakdown { display: grid; gap: 6px; }
+.savings-row {
+  display: grid; grid-template-columns: 1fr auto auto;
+  gap: 10px; align-items: center;
+  font-size: 13px; padding: 8px 10px;
+  background: var(--cream); border-radius: var(--radius-sm);
+}
+.savings-label { color: var(--ink); }
+.savings-amount { color: var(--pink-deep); font-weight: 500; white-space: nowrap; }
+
+/* ─── WEDDING TABLE ─── */
+.w-item-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 8px; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+}
+.w-item-row:last-child { border-bottom: none; }
+
+/* ─── EMPTY STATE ─── */
+.empty { font-size: 13px; color: var(--ink-faint); padding: 16px 0; text-align: center; }
+
+/* ─── NOTICE ─── */
+.notice {
+  background: var(--warm); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 12px 16px;
+  font-size: 12px; color: var(--ink-light); margin-bottom: 16px;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.notice svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; opacity: .6; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 480px) {
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .couple-diaries { grid-template-columns: 1fr; }
+  .nav-btn span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+      우리 둘만의 공간
+    </div>
+    <div class="dday-pill" id="top-dday">결혼 D-day 설정 중</div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="switchTab('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>홈</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('cal')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>캘린더</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('diary')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>일기</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('money')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 000 4h4a2 2 0 010 4H8"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+      <span>가계부</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('wedding')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L9.09 8.26L2 9.27l5 4.87L5.82 21 12 17.77 18.18 21l-1.18-6.86 5-4.87-7.09-1.01z"/></svg>
+      <span>웨딩</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══ 홈 ══ -->
+<div id="tab-home" class="section active">
+  <div class="notice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    이 파일을 GitHub Pages나 Netlify에 올리면 링크 하나로 둘이 함께 쓸 수 있어요. 각자의 폰에서 같은 링크를 즐겨찾기에 추가하면 앱처럼 사용 가능해요!
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-val" id="h-together">--</div><div class="metric-lbl">함께한 날</div></div>
+    <div class="metric"><div class="metric-val" id="h-dday">--</div><div class="metric-lbl">결혼까지 D-</div></div>
+    <div class="metric"><div class="metric-val" id="h-savings">0</div><div class="metric-lbl">총 저축 만원</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      기본 설정
+    </div>
+    <div class="row">
+      <div class="field" style="flex:1">
+        <label>신부 이름</label>
+        <input type="text" id="bride-name" placeholder="예: 김지은">
+      </div>
+      <div class="field" style="flex:1">
+        <label>신랑 이름</label>
+        <input type="text" id="groom-name" placeholder="예: 이민준">
+      </div>
+    </div>
+    <div class="row" style="margin-top:4px">
+      <div class="field" style="flex:1">
+        <label>사귄 날</label>
+        <input type="date" id="start-date">
+      </div>
+      <div class="field" style="flex:1">
+        <label>결혼 예정일</label>
+        <input type="date" id="wedding-date">
+      </div>
+    </div>
+    <button class="btn btn-pink btn-full" onclick="saveSettings()" style="margin-top:6px">저장하기</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      오늘의 기분 &amp; 한마디
+    </div>
+    <div class="couple-diaries">
+      <div class="diary-panel bride-panel">
+        <h3 id="bride-panel-name" style="color:var(--pink-deep)">신부</h3>
+        <div class="mood-grid" id="bride-moods">
+          <div class="mood-chip" onclick="selMood('bride',this,'최고')">최고</div>
+          <div class="mood-chip" onclick="selMood('bride',this,'좋음')">좋음</div>
+          <div class="mood-chip" onclick="selMood('bride',this,'보통')">보통</div>
+          <div class="mood-chip" onclick="selMood('bride',this,'피곤')">피곤</div>
+          <div class="mood-chip" onclick="selMood('bride',this,'힘듦')">힘듦</div>
+        </div>
+        <textarea id="bride-today" placeholder="오늘 한마디..." style="margin-top:10px"></textarea>
+        <button class="btn btn-pink btn-full" onclick="saveTodayFeel('bride')" style="margin-top:8px">저장</button>
+      </div>
+      <div class="diary-panel groom-panel">
+        <h3 id="groom-panel-name" style="color:var(--sage-deep)">신랑</h3>
+        <div class="mood-grid" id="groom-moods">
+          <div class="mood-chip" onclick="selMood('groom',this,'최고')">최고</div>
+          <div class="mood-chip" onclick="selMood('groom',this,'좋음')">좋음</div>
+          <div class="mood-chip" onclick="selMood('groom',this,'보통')">보통</div>
+          <div class="mood-chip" onclick="selMood('groom',this,'피곤')">피곤</div>
+          <div class="mood-chip" onclick="selMood('groom',this,'힘듦')">힘듦</div>
+        </div>
+        <textarea id="groom-today" placeholder="오늘 한마디..." style="margin-top:10px"></textarea>
+        <button class="btn btn-sage btn-full" onclick="saveTodayFeel('groom')" style="margin-top:8px">저장</button>
+      </div>
+    </div>
+    <div id="today-feel-list" class="entry-list"></div>
+  </div>
+</div>
+
+<!-- ══ 캘린더 ══ -->
+<div id="tab-cal" class="section">
+  <div class="card">
+    <div class="cal-nav">
+      <button class="btn" onclick="prevMonth()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="cal-month" id="cal-title"></div>
+      <button class="btn" onclick="nextMonth()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+
+  <div class="card" id="day-card" style="display:none">
+    <div class="card-title" id="day-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <div style="flex:2;min-width:120px"><input type="text" id="evt-input" placeholder="일정 내용"></div>
+      <div style="flex:1;min-width:80px">
+        <select id="evt-who">
+          <option value="둘다">둘다</option>
+          <option value="bride">신부</option>
+          <option value="groom">신랑</option>
+        </select>
+      </div>
+      <button class="btn btn-pink" onclick="addEvent()">추가</button>
+    </div>
+    <div id="evt-list" class="entry-list"></div>
+  </div>
+</div>
+
+<!-- ══ 일기 ══ -->
+<div id="tab-diary" class="section">
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      일기 쓰기
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <div style="flex:1;min-width:120px">
+        <label>날짜</label>
+        <input type="date" id="diary-date">
+      </div>
+      <div style="flex:1;min-width:80px">
+        <label>누가</label>
+        <select id="diary-who">
+          <option value="bride">신부</option>
+          <option value="groom">신랑</option>
+        </select>
+      </div>
+    </div>
+    <div class="mood-grid" id="diary-moods" style="margin-bottom:10px">
+      <div class="mood-chip" onclick="selDiaryMood(this,'최고')">최고</div>
+      <div class="mood-chip" onclick="selDiaryMood(this,'좋음')">좋음</div>
+      <div class="mood-chip" onclick="selDiaryMood(this,'보통')">보통</div>
+      <div class="mood-chip" onclick="selDiaryMood(this,'피곤')">피곤</div>
+      <div class="mood-chip" onclick="selDiaryMood(this,'힘듦')">힘듦</div>
+    </div>
+    <textarea id="diary-content" placeholder="오늘 있었던 일, 오늘의 감정을 자유롭게 적어요..." style="height:100px"></textarea>
+    <button class="btn btn-pink btn-full" onclick="saveDiary()" style="margin-top:10px">저장하기</button>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <button class="btn" id="filter-all" onclick="filterDiaries('all')" style="font-size:12px">전체</button>
+    <button class="btn" id="filter-bride" onclick="filterDiaries('bride')" style="font-size:12px" id="filter-bride-btn">신부</button>
+    <button class="btn" id="filter-groom" onclick="filterDiaries('groom')" style="font-size:12px">신랑</button>
+  </div>
+
+  <div id="diary-list"></div>
+</div>
+
+<!-- ══ 가계부 ══ -->
+<div id="tab-money" class="section">
+  <div class="metrics" style="grid-template-columns:1fr 1fr">
+    <div class="metric"><div class="metric-val" id="m-total">0</div><div class="metric-lbl">총 저축 누적 (만원)</div></div>
+    <div class="metric"><div class="metric-val" id="m-this-month">0</div><div class="metric-lbl">이번 달 저축 (만원)</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      저축 입력
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <div style="flex:0 0 130px"><label>월</label><input type="month" id="s-month"></div>
+      <div style="flex:1;min-width:100px"><label>누가</label>
+        <select id="s-who"><option value="bride">신부</option><option value="groom">신랑</option></select>
+      </div>
+    </div>
+    <div id="s-fields" style="margin-bottom:8px"></div>
+    <button class="btn" onclick="addSavingField()" style="font-size:12px;margin-bottom:10px">+ 항목 추가</button>
+    <button class="btn btn-pink btn-full" onclick="saveSaving()">저장</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      월별 저축 추이
+    </div>
+    <div style="display:flex;gap:16px;font-size:12px;color:var(--ink-faint);margin-bottom:10px">
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:var(--pink);display:inline-block"></span><span id="legend-bride">신부</span></span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:var(--sage);display:inline-block"></span><span id="legend-groom">신랑</span></span>
+    </div>
+    <div style="position:relative;width:100%;height:180px">
+      <canvas id="savingsChart" role="img" aria-label="월별 신부 신랑 저축액 차트">월별 저축 차트</canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      저축 기록
+    </div>
+    <div id="savings-list"><div class="empty">아직 기록이 없어요</div></div>
+  </div>
+</div>
+
+<!-- ══ 웨딩 ══ -->
+<div id="tab-wedding" class="section">
+  <div class="metrics">
+    <div class="metric"><div class="metric-val" id="w-budget-disp">0</div><div class="metric-lbl">총 예산 (만원)</div></div>
+    <div class="metric"><div class="metric-val" id="w-spent-disp">0</div><div class="metric-lbl">지출 합계 (만원)</div></div>
+    <div class="metric"><div class="metric-val" id="w-remain-disp">0</div><div class="metric-lbl">잔여 (만원)</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">총 예산 설정</div>
+    <div class="row">
+      <input type="number" id="w-budget-input" placeholder="총 예산 (만원)">
+      <button class="btn btn-pink" onclick="setBudget()">설정</button>
+    </div>
+    <div style="margin-top:10px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-faint);margin-bottom:4px">
+        <span>예산 소진율</span><span id="w-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="w-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      웨딩 항목 추가
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <div style="flex:2;min-width:120px"><label>항목명</label><input type="text" id="wi-name" placeholder="스튜디오, 드레스, 홀..."></div>
+      <div style="flex:1;min-width:80px"><label>총 금액 (만원)</label><input type="number" id="wi-total" placeholder="500"></div>
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <div style="flex:1;min-width:80px"><label>기납입 (만원)</label><input type="number" id="wi-paid" placeholder="0"></div>
+      <div style="flex:1;min-width:80px"><label>잔금 납부일</label><input type="date" id="wi-due-date"></div>
+      <div style="flex:1;min-width:80px"><label>잔금 (만원)</label><input type="number" id="wi-due-amt" placeholder="0"></div>
+    </div>
+    <button class="btn btn-pink btn-full" onclick="addWItem()">추가</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">웨딩 지출 내역</div>
+    <div id="w-list"><div class="empty">아직 항목이 없어요</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">다가오는 결제 일정</div>
+    <div id="w-upcoming"><div class="empty">예정된 결제가 없어요</div></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── STATE ──
+const DB = 'ourspace_v2';
+let S = {
+  brideName: '신부', groomName: '신랑',
+  startDate: null, weddingDate: null,
+  events: {}, diaries: [], todayFeels: [],
+  savings: [], weddingItems: [], weddingBudget: 0,
+  selectedDay: null, calYear: null, calMonth: null,
+};
+let savChart = null;
+let selectedMoods = { bride: '', groom: '' };
+let diaryMood = '';
+let diaryFilter = 'all';
+let savingFields = [{ name: '적금', amount: '' }];
+
+function load() {
+  try {
+    const d = localStorage.getItem(DB);
+    if (d) Object.assign(S, JSON.parse(d));
+  } catch(e) {}
+}
+function save() {
+  try { localStorage.setItem(DB, JSON.stringify(S)); } catch(e) {}
+}
+
+// ── TABS ──
+function switchTab(t) {
+  document.querySelectorAll('.nav-btn').forEach((b, i) => {
+    b.classList.toggle('active', ['home','cal','diary','money','wedding'][i] === t);
+  });
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + t).classList.add('active');
+  if (t === 'money') { renderSavingsChart(); renderSavingsList(); }
+  if (t === 'diary') renderDiaryList();
+  if (t === 'wedding') { renderWList(); renderWUpcoming(); }
+}
+
+// ── SETTINGS ──
+function saveSettings() {
+  S.brideName = document.getElementById('bride-name').value.trim() || '신부';
+  S.groomName = document.getElementById('groom-name').value.trim() || '신랑';
+  const sd = document.getElementById('start-date').value;
+  const wd = document.getElementById('wedding-date').value;
+  if (sd) S.startDate = sd;
+  if (wd) S.weddingDate = wd;
+  save(); updateNames(); updateHomeMetrics();
+}
+function updateNames() {
+  document.getElementById('bride-panel-name').textContent = S.brideName;
+  document.getElementById('groom-panel-name').textContent = S.groomName;
+  document.getElementById('legend-bride').textContent = S.brideName;
+  document.getElementById('legend-groom').textContent = S.groomName;
+}
+function updateHomeMetrics() {
+  const now = new Date();
+  if (S.startDate) {
+    const d = Math.floor((now - new Date(S.startDate)) / 86400000);
+    document.getElementById('h-together').textContent = d.toLocaleString();
+  }
+  if (S.weddingDate) {
+    const d = Math.max(0, Math.floor((new Date(S.weddingDate) - now) / 86400000));
+    document.getElementById('h-dday').textContent = d.toLocaleString();
+    document.getElementById('top-dday').textContent = '결혼까지 D-' + d;
+  }
+  const totalSav = S.savings.reduce((a, s) => a + s.items.reduce((b, it) => b + (it.amount || 0), 0), 0);
+  document.getElementById('h-savings').textContent = totalSav.toLocaleString();
+  updateMoneyMetrics();
+}
+
+// ── TODAY FEEL ──
+function selMood(who, el, mood) {
+  document.querySelectorAll('#' + who + '-moods .mood-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedMoods[who] = mood;
+}
+function saveTodayFeel(who) {
+  const text = document.getElementById(who + '-today').value.trim();
+  const mood = selectedMoods[who];
+  if (!text && !mood) return;
+  const today = new Date().toISOString().slice(0, 10);
+  S.todayFeels.unshift({ who, text, mood, date: today });
+  if (S.todayFeels.length > 60) S.todayFeels.pop();
+  document.getElementById(who + '-today').value = '';
+  document.querySelectorAll('#' + who + '-moods .mood-chip').forEach(c => c.classList.remove('active'));
+  selectedMoods[who] = '';
+  save(); renderTodayFeelList();
+}
+function renderTodayFeelList() {
+  const el = document.getElementById('today-feel-list');
+  const today = new Date().toISOString().slice(0, 10);
+  const items = S.todayFeels.filter(f => f.date === today);
+  if (!items.length) { el.innerHTML = '<div class="empty">오늘 기록이 없어요</div>'; return; }
+  el.innerHTML = items.map((f, i) => `
+    <div class="entry">
+      <div class="entry-main">
+        <span class="tag ${f.who === 'bride' ? 'tag-pink' : 'tag-sage'}" style="margin-bottom:4px;display:inline-block">${f.who === 'bride' ? S.brideName : S.groomName}</span>
+        ${f.mood ? `<span class="tag tag-gray" style="margin-left:4px">${f.mood}</span>` : ''}
+        <div style="margin-top:4px">${f.text}</div>
+      </div>
+      <button class="del-btn" onclick="delFeel(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>`).join('');
+}
+function delFeel(i) {
+  const today = new Date().toISOString().slice(0, 10);
+  const todayItems = S.todayFeels.filter(f => f.date === today);
+  const globalIdx = S.todayFeels.indexOf(todayItems[i]);
+  S.todayFeels.splice(globalIdx, 1);
+  save(); renderTodayFeelList();
+}
+
+// ── CALENDAR ──
+function initCal() {
+  const now = new Date();
+  S.calYear = now.getFullYear(); S.calMonth = now.getMonth();
+  renderCal();
+}
+function prevMonth() { S.calMonth--; if (S.calMonth < 0) { S.calMonth = 11; S.calYear--; } renderCal(); }
+function nextMonth() { S.calMonth++; if (S.calMonth > 11) { S.calMonth = 0; S.calYear++; } renderCal(); }
+function renderCal() {
+  const mn = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  document.getElementById('cal-title').textContent = S.calYear + '년 ' + mn[S.calMonth];
+  const grid = document.getElementById('cal-grid');
+  const wd = ['일','월','화','수','목','금','토'];
+  let html = wd.map(d => `<div class="cal-hd">${d}</div>`).join('');
+  const first = new Date(S.calYear, S.calMonth, 1).getDay();
+  const last = new Date(S.calYear, S.calMonth + 1, 0).getDate();
+  const prev = new Date(S.calYear, S.calMonth, 0).getDate();
+  const today = new Date();
+  for (let i = 0; i < first; i++) html += `<div class="cal-day other-month">${prev - first + 1 + i}</div>`;
+  for (let d = 1; d <= last; d++) {
+    const key = S.calYear + '-' + String(S.calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const isToday = today.getFullYear() === S.calYear && today.getMonth() === S.calMonth && today.getDate() === d;
+    const isSel = S.selectedDay === key;
+    const hasEvt = (S.events[key] || []).length > 0;
+    html += `<div class="cal-day${isToday ? ' today' : ''}${isSel ? ' selected' : ''}" onclick="selectDay('${key}', ${d})">${d}${hasEvt ? '<div class="cal-dot"></div>' : ''}</div>`;
+  }
+  const remain = (7 - (first + last) % 7) % 7;
+  for (let i = 1; i <= remain; i++) html += `<div class="cal-day other-month">${i}</div>`;
+  grid.innerHTML = html;
+}
+function selectDay(key, d) {
+  S.selectedDay = key;
+  renderCal();
+  document.getElementById('day-card').style.display = 'block';
+  document.getElementById('day-title').lastChild && (document.getElementById('day-title').lastChild.textContent = ' ' + S.calYear + '년 ' + (S.calMonth + 1) + '월 ' + d + '일');
+  renderEvents();
+}
+function addEvent() {
+  const txt = document.getElementById('evt-input').value.trim();
+  const who = document.getElementById('evt-who').value;
+  if (!txt || !S.selectedDay) return;
+  if (!S.events[S.selectedDay]) S.events[S.selectedDay] = [];
+  S.events[S.selectedDay].push({ txt, who });
+  document.getElementById('evt-input').value = '';
+  save(); renderEvents(); renderCal();
+}
+function renderEvents() {
+  const el = document.getElementById('evt-list');
+  const evts = S.events[S.selectedDay] || [];
+  if (!evts.length) { el.innerHTML = '<div class="empty">이 날 일정이 없어요</div>'; return; }
+  const whoLabel = w => w === 'bride' ? S.brideName : w === 'groom' ? S.groomName : '둘다';
+  const whoCls = w => w === 'bride' ? 'tag-pink' : w === 'groom' ? 'tag-sage' : 'tag-gray';
+  el.innerHTML = evts.map((e, i) => `
+    <div class="entry">
+      <div class="entry-main">${e.txt} <span class="tag ${whoCls(e.who)}" style="margin-left:4px;font-size:10px">${whoLabel(e.who)}</span></div>
+      <button class="del-btn" onclick="delEvent(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>`).join('');
+}
+function delEvent(i) { S.events[S.selectedDay].splice(i, 1); save(); renderEvents(); renderCal(); }
+
+// ── DIARY ──
+function selDiaryMood(el, mood) {
+  document.querySelectorAll('#diary-moods .mood-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active'); diaryMood = mood;
+}
+function saveDiary() {
+  const who = document.getElementById('diary-who').value;
+  const date = document.getElementById('diary-date').value || new Date().toISOString().slice(0, 10);
+  const content = document.getElementById('diary-content').value.trim();
+  if (!content) return;
+  S.diaries.unshift({ who, date, content, mood: diaryMood });
+  document.getElementById('diary-content').value = '';
+  document.querySelectorAll('#diary-moods .mood-chip').forEach(c => c.classList.remove('active'));
+  diaryMood = '';
+  save(); renderDiaryList();
+}
+function filterDiaries(f) {
+  diaryFilter = f;
+  ['all', 'bride', 'groom'].forEach(id => {
+    document.getElementById('filter-' + id).classList.toggle('btn-pink', id === f);
+  });
+  renderDiaryList();
+}
+function renderDiaryList() {
+  const el = document.getElementById('diary-list');
+  let items = S.diaries;
+  if (diaryFilter !== 'all') items = items.filter(d => d.who === diaryFilter);
+  if (!items.length) { el.innerHTML = '<div class="empty">일기가 없어요</div>'; return; }
+  el.innerHTML = items.map((d, i) => `
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span class="tag ${d.who === 'bride' ? 'tag-pink' : 'tag-sage'}">${d.who === 'bride' ? S.brideName : S.groomName}</span>
+        <span style="font-size:12px;color:var(--ink-faint)">${d.date}</span>
+        ${d.mood ? `<span class="tag tag-gray">${d.mood}</span>` : ''}
+        <button class="del-btn" onclick="delDiary(${i})" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div style="font-size:14px;color:var(--ink);white-space:pre-wrap">${d.content}</div>
+    </div>`).join('');
+}
+function delDiary(i) {
+  let items = S.diaries;
+  if (diaryFilter !== 'all') {
+    const filtered = items.filter(d => d.who === diaryFilter);
+    const globalIdx = items.indexOf(filtered[i]);
+    items.splice(globalIdx, 1);
+  } else { items.splice(i, 1); }
+  save(); renderDiaryList();
+}
+
+// ── SAVINGS ──
+function addSavingField() {
+  savingFields.push({ name: '', amount: '' });
+  renderSavingFields();
+}
+function renderSavingFields() {
+  document.getElementById('s-fields').innerHTML = savingFields.map((f, i) => `
+    <div class="row" style="margin-bottom:8px">
+      <input type="text" value="${f.name}" oninput="savingFields[${i}].name=this.value" placeholder="항목명 (적금, 투자, 짬돈...)" style="flex:1;height:36px">
+      <input type="number" value="${f.amount||''}" oninput="savingFields[${i}].amount=+this.value" placeholder="금액 (만원)" style="flex:1;max-width:130px;height:36px">
+      ${i > 0 ? `<button class="btn" onclick="removeSavingField(${i})" style="height:36px;padding:0 10px;flex:0 0 auto">✕</button>` : ''}
+    </div>`).join('');
+}
+function removeSavingField(i) { savingFields.splice(i, 1); renderSavingFields(); }
+function saveSaving() {
+  const month = document.getElementById('s-month').value;
+  const who = document.getElementById('s-who').value;
+  if (!month) return;
+  const items = savingFields.filter(f => f.name && f.amount > 0).map(f => ({ name: f.name, amount: f.amount }));
+  if (!items.length) return;
+  S.savings.push({ month, who, items, date: new Date().toISOString().slice(0, 10) });
+  S.savings.sort((a, b) => a.month > b.month ? 1 : -1);
+  savingFields = [{ name: '적금', amount: '' }];
+  renderSavingFields();
+  save(); updateMoneyMetrics(); renderSavingsList(); renderSavingsChart(); updateHomeMetrics();
+}
+function updateMoneyMetrics() {
+  const total = S.savings.reduce((a, s) => a + s.items.reduce((b, it) => b + it.amount, 0), 0);
+  document.getElementById('m-total').textContent = total.toLocaleString();
+  const thisMonth = new Date().toISOString().slice(0, 7);
+  const thisMonthTotal = S.savings.filter(s => s.month === thisMonth).reduce((a, s) => a + s.items.reduce((b, it) => b + it.amount, 0), 0);
+  document.getElementById('m-this-month').textContent = thisMonthTotal.toLocaleString();
+}
+function renderSavingsList() {
+  const el = document.getElementById('savings-list');
+  if (!S.savings.length) { el.innerHTML = '<div class="empty">아직 기록이 없어요</div>'; return; }
+  let cumul = 0;
+  el.innerHTML = [...S.savings].reverse().map((s, i) => {
+    const sub = s.items.reduce((a, it) => a + it.amount, 0);
+    cumul += sub;
+    const whoName = s.who === 'bride' ? S.brideName : S.groomName;
+    const whoCls = s.who === 'bride' ? 'tag-pink' : 'tag-sage';
+    return `
+      <div class="card" style="margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="tag ${whoCls}">${whoName}</span>
+          <span style="font-size:12px;color:var(--ink-faint)">${s.month}</span>
+          <span class="tag tag-gray" style="margin-left:auto">누적 ${cumul.toLocaleString()}만</span>
+          <button class="del-btn" onclick="delSaving(${S.savings.length - 1 - i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="savings-breakdown">
+          ${s.items.map(it => `
+            <div class="savings-row">
+              <span class="savings-label">${it.name}</span>
+              <div class="progress-bar" style="flex:1;margin:0 10px"><div class="progress-fill ${s.who === 'groom' ? 'sage' : ''}" style="width:${Math.min(100, it.amount / Math.max(...s.items.map(x=>x.amount)) * 100)}%"></div></div>
+              <span class="savings-amount">${it.amount.toLocaleString()}만</span>
+            </div>`).join('')}
+          <div class="savings-row" style="background:var(--pink-light);border-radius:var(--radius-sm)">
+            <span style="font-weight:500">합계</span><span></span><span class="savings-amount" style="font-size:14px">${sub.toLocaleString()}만원</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+function delSaving(i) { S.savings.splice(i, 1); save(); updateMoneyMetrics(); renderSavingsList(); renderSavingsChart(); updateHomeMetrics(); }
+function renderSavingsChart() {
+  const ctx = document.getElementById('savingsChart').getContext('2d');
+  const months = [...new Set(S.savings.map(s => s.month))].sort();
+  const brideData = months.map(m => S.savings.filter(s => s.month === m && s.who === 'bride').reduce((a, s) => a + s.items.reduce((b, it) => b + it.amount, 0), 0));
+  const groomData = months.map(m => S.savings.filter(s => s.month === m && s.who === 'groom').reduce((a, s) => a + s.items.reduce((b, it) => b + it.amount, 0), 0));
+  if (savChart) savChart.destroy();
+  savChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: months.map(m => m.slice(5) + '월'),
+      datasets: [
+        { label: S.brideName, data: brideData, backgroundColor: '#e8a0b4', borderRadius: 5, borderSkipped: false },
+        { label: S.groomName, data: groomData, backgroundColor: '#8fad9f', borderRadius: 5, borderSkipped: false },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#b5a8a3', font: { size: 11 } } },
+        y: { grid: { color: 'rgba(200,180,170,0.12)' }, ticks: { color: '#b5a8a3', font: { size: 11 } }, beginAtZero: true }
+      }
+    }
+  });
+}
+
+// ── WEDDING ──
+function setBudget() {
+  const v = parseFloat(document.getElementById('w-budget-input').value) || 0;
+  S.weddingBudget = v;
+  save(); updateWSummary();
+}
+function addWItem() {
+  const name = document.getElementById('wi-name').value.trim();
+  const total = parseFloat(document.getElementById('wi-total').value) || 0;
+  if (!name || !total) return;
+  S.weddingItems.push({
+    name, total,
+    paid: parseFloat(document.getElementById('wi-paid').value) || 0,
+    dueDate: document.getElementById('wi-due-date').value,
+    dueAmt: parseFloat(document.getElementById('wi-due-amt').value) || 0,
+  });
+  ['wi-name','wi-total','wi-paid','wi-due-date','wi-due-amt'].forEach(id => document.getElementById(id).value = '');
+  save(); updateWSummary(); renderWList(); renderWUpcoming();
+}
+function updateWSummary() {
+  const spent = S.weddingItems.reduce((a, w) => a + w.paid, 0);
+  const remain = S.weddingBudget - spent;
+  document.getElementById('w-budget-disp').textContent = S.weddingBudget.toLocaleString();
+  document.getElementById('w-spent-disp').textContent = spent.toLocaleString();
+  document.getElementById('w-remain-disp').textContent = remain.toLocaleString();
+  const pct = S.weddingBudget > 0 ? Math.min(100, Math.round(spent / S.weddingBudget * 100)) : 0;
+  document.getElementById('w-pct').textContent = pct + '%';
+  document.getElementById('w-bar').style.width = pct + '%';
+}
+function renderWList() {
+  const el = document.getElementById('w-list');
+  if (!S.weddingItems.length) { el.innerHTML = '<div class="empty">아직 항목이 없어요</div>'; return; }
+  el.innerHTML = S.weddingItems.map((w, i) => {
+    const remain = w.total - w.paid;
+    return `
+      <div class="w-item-row">
+        <div>
+          <div style="font-size:13px;color:var(--ink)">${w.name}</div>
+          <div style="font-size:11px;color:var(--ink-faint)">총 ${w.total.toLocaleString()}만 · 납입 ${w.paid.toLocaleString()}만</div>
+        </div>
+        <span class="tag ${remain > 0 ? 'tag-amber' : 'tag-sage'}">${remain > 0 ? '잔금 ' + remain.toLocaleString() + '만' : '완납'}</span>
+        <button class="del-btn" onclick="delWItem(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>`;
+  }).join('');
+}
+function delWItem(i) { S.weddingItems.splice(i, 1); save(); updateWSummary(); renderWList(); renderWUpcoming(); }
+function renderWUpcoming() {
+  const el = document.getElementById('w-upcoming');
+  const today = new Date();
+  const due = S.weddingItems.filter(w => w.dueDate && w.dueAmt > 0).sort((a, b) => a.dueDate > b.dueDate ? 1 : -1);
+  if (!due.length) { el.innerHTML = '<div class="empty">예정된 결제가 없어요</div>'; return; }
+  el.innerHTML = due.map(w => {
+    const d = new Date(w.dueDate);
+    const diff = Math.floor((d - today) / 86400000);
+    let cls = 'tag-amber', txt = 'D-' + diff;
+    if (diff < 0) { cls = 'tag-red'; txt = 'D+' + Math.abs(diff); }
+    if (diff === 0) txt = '오늘';
+    return `
+      <div class="entry">
+        <div class="entry-main">${w.name} 잔금<div class="entry-sub">${w.dueDate} · ${w.dueAmt.toLocaleString()}만원</div></div>
+        <span class="tag ${cls}">${txt}</span>
+      </div>`;
+  }).join('');
+}
+
+// ── INIT ──
+function init() {
+  load();
+  const now = new Date();
+  document.getElementById('diary-date').valueAsDate = now;
+  document.getElementById('s-month').value = now.toISOString().slice(0, 7);
+  // restore settings inputs
+  if (S.brideName !== '신부') document.getElementById('bride-name').value = S.brideName;
+  if (S.groomName !== '신랑') document.getElementById('groom-name').value = S.groomName;
+  if (S.startDate) document.getElementById('start-date').value = S.startDate;
+  if (S.weddingDate) document.getElementById('wedding-date').value = S.weddingDate;
+  if (!S.calYear) { S.calYear = now.getFullYear(); S.calMonth = now.getMonth(); }
+  renderSavingFields();
+  updateNames();
+  updateHomeMetrics();
+  renderTodayFeelList();
+  initCal();
+  updateWSummary();
+  filterDiaries('all');
+  // countdown tick
+  setInterval(updateHomeMetrics, 60000);
+}
+window.addEventListener('load', init);
+</script>
+</body>
+</html>
